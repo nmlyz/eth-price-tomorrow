@@ -17,6 +17,10 @@ ENTRY = (
 
 
 def main():
+    # The gate refuses entries over 600 characters, so fail loudly here
+    # instead of shipping an entry the scorer would reject.
+    if len(ENTRY) > 600 or not ENTRY.strip():
+        raise SystemExit(f"entry is {len(ENTRY)} characters; must be 1-600")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
